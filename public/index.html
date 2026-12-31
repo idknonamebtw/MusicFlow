@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My App</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MusicFlow</title><meta name="theme-color" content="#080808">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#0f1115;color:#e8e8ea;
-       font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box;text-align:center}
-  main{max-width:30rem}
-  h1{font-size:1.4rem;margin:0 0 .5rem}
-  p{margin:0;opacity:.75}
-</style>
-</head>
-<body>
-<main>
-  <h1>My App</h1>
-  <p>Replace this page with your own website files in the <b>public</b> folder, or fill in the <b>url</b> field when you run the build.</p>
-</main>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding:22px 18px 100px}
+.logo{color:#1ed760;font-size:25px;font-weight:bold}.hello{font-size:30px;font-weight:bold;margin:30px 0 5px}.sub{color:#aaa}
+input{width:100%;margin:24px 0 20px;background:#242424;color:white;border:0;border-radius:28px;padding:17px;font-size:16px}
+h2{font-size:21px}.tiles{display:flex;gap:10px}.tile{background:#242424;padding:20px 12px;border-radius:15px;flex:1;font-size:14px}
+.track{display:flex;align-items:center;background:#191919;border-radius:14px;padding:12px;margin:9px 0;gap:12px}
+.cover{background:#333;border-radius:12px;width:52px;height:52px;display:grid;place-items:center;color:#1ed760;font-size:25px}
+.info{flex:1}.artist{color:#aaa;font-size:13px;margin-top:5px}.play{border:0;background:none;color:#1ed760;font-size:22px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#202020;padding:14px 18px;display:flex;align-items:center;gap:12px}.player button{background:#1ed760;border:0;border-radius:30px;padding:9px 16px;font-weight:bold}
+small{color:#888}
+</style></head><body>
+<div class="logo">● MusicFlow</div><div class="hello">Привет! 🎧</div><div class="sub">Слушай. Создавай. Открывай.</div>
+<input id="search" placeholder="Поиск музыки и исполнителей">
+<h2>Миксы для настроения</h2><div class="tiles"><div class="tile">🌙 Ночной микс</div><div class="tile">⚡ Энергия</div><div class="tile">🌊 Спокойствие</div></div>
+<h2>Бесплатная музыка</h2><small>Нажми трек, чтобы найти его онлайн</small><div id="tracks"></div>
+<div class="player"><div style="flex:1"><b id="current">MusicFlow</b><div class="artist">Выбери музыку для поиска</div></div><button onclick="searchCurrent()">Найти ▶</button></div>
+<script>
+const songs=[["Dreams","Fleetwood Mac"],["Night Drive","MusicFlow Chill"],["Ocean Lights","Ambient Mix"],["Good Vibes","Indie Playlist"],["Beautiful Day","Acoustic Mix"],["After Hours","Chillwave"],["Blinding Lights","The Weeknd"],["Lovely","Billie Eilish & Khalid"],["Believer","Imagine Dragons"],["Heat Waves","Glass Animals"]];
+let selected="";function render(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('tracks').innerHTML=songs.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(q)).map(s=>`<div class="track"><div class="cover">♫</div><div class="info"><b>${s[0]}</b><div class="artist">${s[1]}</div></div><button class="play" onclick="pick('${s[0]}','${s[1]}')">▶</button></div>`).join('')}
+function pick(t,a){selected=t+' '+a;document.getElementById('current').textContent=selected;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(selected),'_blank')}
+function searchCurrent(){if(selected)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(selected),'_blank');else document.getElementById('search').focus()}
+document.getElementById('search').addEventListener('input',render);render();
+</script></body></html>
